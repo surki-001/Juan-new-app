@@ -2,6 +2,7 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
+<meta name="color-scheme" content="light">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tabel Data</title>
 <style>
@@ -9,13 +10,6 @@
     color-scheme: light;
     --bg: #f2f4f9; --card: #ffffff; --text: #1b2236; --head: #1f2a44; --head-text: #f4f6fb; --line: #d3d9e6; --stripe: #eef1f8; --brand: #d62828;
     --accent: #d4af37; --accent-ink: #8a6a12; --glow: rgba(212,175,55,.18); --shadow: rgba(31,42,68,.10); --ring: rgba(212,175,55,.35);
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      color-scheme: dark;
-      --bg: #0c111d; --card: #151c2c; --text: #e8ecf5; --head: #243150; --head-text: #f1f4fb; --line: #2b3753; --stripe: #1a2338; --brand: #ff6b6b;
-      --accent: #d9b45a; --accent-ink: #e6c474; --glow: rgba(217,180,90,.12); --shadow: rgba(0,0,0,.4); --ring: rgba(217,180,90,.35);
-    }
   }
   body { margin: 0; padding: 16px 4px; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif; font-size: 14px; font-weight: 400; letter-spacing: -0.01em; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; background: var(--bg); color: var(--text); }
   .table-wrap { overflow-x: auto; }
@@ -49,9 +43,9 @@
   .profile-btn svg { display: block; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   .total-row th:first-child, .subtotal-row th:first-child { text-align: left; }
   .profile-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
-  .profile-info { min-width: 0; font-size: 2.25px; font-weight: 700; line-height: 1.3; white-space: nowrap; }
-  .profile-info div { display: flex; gap: 2px; }
-  .profile-info .k { flex: none; width: 16px; font-weight: 600; }
+  .profile-info { min-width: 0; font-size: 11px; font-weight: 700; line-height: 1.35; overflow-wrap: anywhere; }
+  .profile-info div { display: flex; gap: 3px; }
+  .profile-info .k { flex: none; width: 44px; font-weight: 600; }
   .profile-text { text-align: right; line-height: 1.4; white-space: nowrap; flex: none; }
   .profile-text .company { color: var(--brand); font-weight: 700; white-space: nowrap; }
   .profile-text .subtitle { font-size: 12px; font-weight: 700; }
@@ -112,10 +106,19 @@
 
   /* Header gradasi biru */
   th { background: linear-gradient(180deg, #3b6fe0 0%, #2a52b8 55%, #1d3a8f 100%); color: #ffffff; border-color: rgba(255,255,255,.22); text-shadow: 0 1px 2px rgba(10,20,60,.35); }
-  @media (prefers-color-scheme: dark) {
-    th { background: linear-gradient(180deg, #2c4f9e 0%, #1f3a78 55%, #162a5a 100%); border-color: rgba(255,255,255,.14); }
-  }
   @keyframes pop { from { opacity: 0; transform: translateY(8px) scale(.97); } to { opacity: 1; transform: none; } }
+  @media (max-width: 430px) {
+    .profile-card { padding-left: 8px; padding-right: 8px; gap: 6px; }
+    .profile-left { gap: 6px; }
+    .profile-text .company { font-size: 12px; }
+    .profile-text .subtitle { font-size: 10px; }
+  }
+  /* Card profil: setiap teks tetap satu baris */
+  .profile-left { flex: 1 1 0; }
+  .profile-info { overflow: hidden; overflow-wrap: normal; white-space: nowrap; }
+  .profile-info div { display: block; overflow: hidden; text-overflow: ellipsis; }
+  .profile-text, .profile-text * { white-space: nowrap; }
+  @media (max-width: 430px) { .profile-info { font-size: 10px; } }
 </style>
 </head>
 <body>
